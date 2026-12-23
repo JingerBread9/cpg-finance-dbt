@@ -1,0 +1,7 @@
+cpg_finance:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: cpg_finance.duckdb
+      threads: 4
