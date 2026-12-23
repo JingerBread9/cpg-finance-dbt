@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per retailer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: stg_invoices
+    description: One row per invoice.
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+
+  - name: stg_payments
+    description: One row per payment. Invoice references are trimmed and uppercased.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: invoice_id
+        description: Cleaned invoice reference. Null when the retailer sent none.
+
+  - name: stg_deductions
+    description: One row per deduction.
+    columns:
+      - name: deduction_id
+        data_tests: [unique, not_null]
+      - name: reason_code
+        description: Null when the retailer gave no reason.
+
+  - name: stg_gl_entries
+    description: One row per GL journal line.
+    columns:
+      - name: gl_entry_id
+        data_tests: [unique, not_null]

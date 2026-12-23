@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Synthetic CSV extracts for a fictional CPG brand, calendar year 2025.
+    config:
+      meta:
+        external_location: "read_csv('data/raw/{name}.csv', header = true, all_varchar = true)"
+    tables:
+      - name: customers
+        description: Retailer master.
+      - name: invoices
+        description: Invoices billed to retailers.
+      - name: payments
+        description: Cash received, one row per remittance line.
+      - name: deductions
+        description: Amounts retailers withheld from payment.
+      - name: gl_entries
+        description: General ledger journal lines.
