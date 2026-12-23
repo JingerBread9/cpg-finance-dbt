@@ -1,0 +1,9 @@
+customer_id,customer_name,channel,payment_terms_days
+C001,Harvest Lane Markets,Grocery,30
+C002,BlueCart Superstores,Mass,60
+C003,Northgate Grocers,Grocery,30
+C004,Pantry Depot Club,Club,45
+C005,Greenleaf Naturals,Natural,30
+C006,QuickStop Convenience,Convenience,15
+C007,Summit Foods Distribution,Distributor,45
+C008,Cartwheel Online,Ecommerce,30
