@@ -1,0 +1,69 @@
+version: 2
+
+metrics:
+  - name: billed_revenue
+    label: Billed revenue
+    description: Gross invoice amount before deductions, by invoice date.
+    type: simple
+    type_params:
+      measure: invoice_amount
+
+  - name: cash_collected
+    label: Cash collected
+    description: All cash received, including duplicate and unmatched payments, by payment date.
+    type: simple
+    type_params:
+      measure: payment_amount
+
+  - name: open_ar
+    label: Open receivables
+    description: >
+      Unpaid balance as of 2025-12-31. By month it shows when the open invoices
+      were billed, not the month-end balance. Use mart_ar_monthly for that.
+    type: simple
+    type_params:
+      measure: open_balance
+
+  - name: invoice_deductions
+    label: Deductions on invoices
+    description: Deductions taken against invoices, by invoice date.
+    type: simple
+    type_params:
+      measure: invoice_deduction_amount
+
+  - name: deduction_rate
+    label: Deduction rate
+    description: Deductions divided by billed revenue for the same invoices.
+    type: ratio
+    type_params:
+      numerator: invoice_deductions
+      denominator: billed_revenue
+
+  - name: payments_received
+    label: Payments received
+    description: Number of payments.
+    type: simple
+    type_params:
+      measure: payment_count
+
+  - name: clean_matches
+    label: Clean matches
+    description: Number of payments matched with no manual follow-up needed.
+    type: simple
+    type_params:
+      measure: clean_match_count
+
+  - name: cash_match_rate
+    label: Cash match rate
+    description: Share of payments matched with no manual follow-up needed.
+    type: ratio
+    type_params:
+      numerator: clean_matches
+      denominator: payments_received
+
+  - name: unexplained_deduction_amount
+    label: Unexplained deductions
+    description: Deductions with no reason code, by deduction date.
+    type: simple
+    type_params:
+      measure: unexplained_amount

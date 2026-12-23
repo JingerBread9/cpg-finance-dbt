@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: One row per day. MetricFlow uses it to build time series.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        data_tests: [unique, not_null]
+
+semantic_models:
+  - name: customers
+    model: ref('dim_customers')
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: customer_name
+        type: categorical
+      - name: channel
+        type: categorical
+
+  - name: invoices
+    model: ref('fct_invoices')
+    defaults:
+      agg_time_dimension: invoice_date
+    entities:
+      - name: invoice
+        type: primary
+        expr: invoice_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: invoice_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: invoice_status
+        type: categorical
+    measures:
+      - name: invoice_amount
+        agg: sum
+      - name: invoice_deduction_amount
+        agg: sum
+        expr: deduction_amount
+      - name: open_balance
+        agg: sum
+
+  - name: payments
+    model: ref('fct_cash_application')
+    defaults:
+      agg_time_dimension: payment_date
+    entities:
+      - name: payment
+        type: primary
+        expr: payment_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: payment_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: match_status
+        type: categorical
+    measures:
+      - name: payment_amount
+        agg: sum
+      - name: payment_count
+        agg: sum
+        expr: "1"
+      - name: clean_match_count
+        agg: sum
+        expr: case when is_clean_match then 1 else 0 end
+
+  - name: deductions
+    model: ref('fct_deductions')
+    defaults:
+      agg_time_dimension: deduction_date
+    entities:
+      - name: deduction
+        type: primary
+        expr: deduction_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: deduction_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: reason_category
+        type: categorical
+    measures:
+      - name: unexplained_amount
+        agg: sum
+        expr: case when is_unexplained then deduction_amount else 0 end
