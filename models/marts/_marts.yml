@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per retailer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: fct_invoices
+    description: One row per invoice with deductions, cash applied and open balance.
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: open_balance
+        description: Invoice amount less deductions less cash applied. Negative when overpaid.
+        data_tests: [not_null]
+
+  - name: fct_cash_application
+    description: One row per payment with the invoice it was matched to and the rule used.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: matched_invoice_id
+        description: Null when no invoice could be identified.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_invoices')
+                field: invoice_id
+      - name: match_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - exact
+                  - net_of_deduction
+                  - matched_by_amount
+                  - final_installment
+                  - partial
+                  - amount_mismatch
+                  - overpayment
+                  - duplicate
+                  - unmatched
+      - name: is_applied
+        description: True when the cash reduces an invoice balance.
+      - name: is_clean_match
+        description: True when no manual follow-up is needed.
+
+  - name: fct_deductions
+    description: One row per deduction with its reason category.
+    columns:
+      - name: deduction_id
+        data_tests: [unique, not_null]
+      - name: invoice_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_invoices')
+                field: invoice_id
+
+  - name: mart_deductions_by_retailer
+    description: Deduction totals and rate per retailer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: mart_ar_monthly
+    description: Monthly billings, deductions, cash applied and closing receivables.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+
+  - name: mart_gl_invoice_recon
+    description: Monthly GL revenue compared with invoiced revenue.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
