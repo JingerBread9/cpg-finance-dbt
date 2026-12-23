@@ -16,3 +16,6 @@ models:
       +materialized: table
     semantic:
       +materialized: table
+
+vars:
+  as_of_date: "2025-12-31"

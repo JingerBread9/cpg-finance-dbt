@@ -1,0 +1,6 @@
+reason_code,reason_description,reason_category
+PROMO,Trade promotion allowance,Trade
+SHORT,Shortage claimed on delivery,Operations
+DAMAGE,Damaged goods,Operations
+LATE,Late delivery penalty,Compliance
+PRICE,Price difference,Pricing
