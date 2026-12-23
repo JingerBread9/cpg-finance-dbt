@@ -83,3 +83,21 @@ models:
     columns:
       - name: month_start
         data_tests: [unique, not_null]
+
+  - name: fct_anomalies
+    description: One row per flagged record and anomaly type, with a plain-language reason.
+    columns:
+      - name: anomaly_id
+        data_tests: [unique, not_null]
+      - name: anomaly_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - oversized_deduction
+                  - unexplained_deduction
+                  - duplicate_payment
+                  - unmatched_payment
+      - name: record_id
+        data_tests: [not_null]

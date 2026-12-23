@@ -19,3 +19,4 @@ models:
 
 vars:
   as_of_date: "2025-12-31"
+  anomaly_threshold: 3.5
